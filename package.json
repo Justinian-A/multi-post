@@ -1,0 +1,83 @@
+{
+  "name": "multi-post",
+  "version": "1.0.0",
+  "description": "多平台内容发布助手",
+  "main": "./out/main/index.js",
+  "author": "MultiPost Team",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "start": "electron-vite preview",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "dist": "electron-builder --win --config",
+    "dist:win": "electron-builder --win --config",
+    "dist:mac": "electron-builder --mac --config",
+    "dist:linux": "electron-builder --linux --config"
+  },
+  "build": {
+    "appId": "com.multipost.app",
+    "productName": "MultiPost",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "resources/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MultiPost"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "icon": "resources/icon.icns"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "icon": "resources/icon.png"
+    },
+    "forceCodeSigning": false,
+    "afterSign": null
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.4.0",
+    "@electron-toolkit/utils": "^4.0.0",
+    "antd": "^5.20.0",
+    "better-sqlite3": "^11.10.0",
+    "dayjs": "^1.11.12",
+    "playwright": "^1.60.0",
+    "playwright-core": "^1.45.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0",
+    "zustand": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  }
+}
